@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enna Couch | Admin Dashboard</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div id="gate"><div class="gbox">
+<form id="gf" style="display:none"><h3 id="gcn"></h3><p style="color:#5b6579">Administrator login</p><br><label>Email</label><input type="email" id="lem" required><br><br><label>Password</label><input type="password" id="pw" required><p class="msg er" id="ge"></p><br><button class="btn" style="width:100%">Log in</button></form>
+<form id="sf" style="display:none"><h3>Register your company</h3><p style="color:#5b6579">Fill in your company details to set up and access the admin dashboard.</p><br><div class="form2">
+<div><label>Company name *</label><input id="sc" placeholder="Enna Couch" required></div><div><label>Business registration no.</label><input id="sr" placeholder="Optional"></div>
+<div><label>Administrator full name *</label><input id="sn" required></div><div><label>Email address *</label><input type="email" id="sem" required></div>
+<div><label>Phone number *</label><input id="sph" placeholder="0712345678" required></div><div><label>Business location *</label><input id="sa" placeholder="e.g. Nairobi" required></div>
+<div><label>Number of buses to register *</label><input type="number" id="sfl" min="1" max="500" required></div><div><label>Main routes you operate</label><input id="srt" placeholder="Nairobi–Mombasa, Nairobi–Kisumu"></div>
+<div><label>Password * (min. 8 characters)</label><input type="password" id="sp" minlength="8" required></div><div><label>Confirm password *</label><input type="password" id="sp2" minlength="8" required></div></div>
+<br><label style="font-weight:400"><input type="checkbox" id="sd" style="width:auto;margin-right:6px">Load sample buses &amp; trips (demo data)</label><p class="msg er" id="serr"></p><br><button class="btn" style="width:100%">Create account &amp; enter dashboard</button></form></div></div>
+<div class="top"><div class="wrap"><div><h1 class="logo" id="cn" style="font-size:1.8rem">Enna Couch</h1><p>Company Administration Dashboard</p></div><div><a class="btn sm alt" href="index.html">View Website</a> <button class="btn sm bad" id="out">Logout</button></div></div></div>
+<div class="wrap"><section style="padding:30px 0 0"><h2>Fleet Management</h2><p>Manage your company vehicles and assignments.</p>
+<div class="stats" id="stats"></div>
+<div class="panel"><h2>Company Profile</h2><form id="coF"><div class="form2"><div><label>Company name</label><input id="cnm" required></div><div><label>Business phone</label><input id="cph" required></div><div><label>Location / address</label><input id="cad" required></div><div><label>Number of buses (fleet target)</label><input type="number" id="cfl" min="1" max="500" required></div></div><br><button class="btn">Save Profile</button><p class="msg" id="cm"></p><p style="font-size:.85rem;color:#5b6579;margin-top:6px" id="cinfo"></p></form></div>
+<div class="panel"><h2>Register a New Bus</h2><p id="bhint" style="color:#5b6579;margin-bottom:12px"></p><form id="busF"><div class="form2">
+<div><label>Bus name:</label><input id="bn" placeholder="Enna Express" required></div><div><label>Registration number:</label><input id="br" placeholder="KDA 123A" required></div>
+<div><label>Bus type:</label><select id="bt"><option>Standard</option><option>Luxury</option><option>Executive</option></select></div><div><label>Number of rows:</label><input type="number" id="brw" min="1" max="20" value="13" required></div>
+<div><label>Seats per row:</label><select id="bp"><option>4</option><option>5</option><option>3</option></select></div><div><label>Seating capacity:</label><input id="bc" readonly></div>
+<div><label>Status:</label><select id="bs"><option value="available">Available</option><option value="assigned">Assigned</option><option value="maintenance">Under maintenance</option><option value="inactive">Inactive</option></select></div>
+<div><label>Amenities:</label><input id="ba" placeholder="AC, Charging ports, WiFi"></div><div><label>Bus picture:</label><input type="file" id="bi" accept="image/*" required></div></div>
+<br><label>Description:</label><textarea id="bd" rows="2"></textarea><br><br><button class="btn">Register Bus</button><p class="msg" id="bm"></p></form></div>
+<div class="panel"><h2>Registered Buses</h2><div class="tw"><table id="busT"></table></div></div>
+<div class="panel"><h2>Schedule a Trip</h2><form id="tripF"><div class="form2">
+<div><label>From:</label><input id="to_" list="towns" required></div><div><label>To:</label><input id="td" list="towns" required></div>
+<div><label>Bus:</label><select id="tb" required></select></div><div><label>Departure date:</label><input type="date" id="tdt" required></div>
+<div><label>Departure time:</label><input type="time" id="ttm" required></div><div><label>Journey (hours):</label><input type="number" id="thr" min="1" value="8" required></div>
+<div><label>Fare per seat (KES):</label><input type="number" id="tf" min="1" required></div></div><datalist id="towns"><option>Nairobi<option>Mombasa<option>Kisumu<option>Nakuru<option>Eldoret</datalist>
+<br><button class="btn">Add Trip</button><p class="msg" id="tm"></p></form><br><div class="tw"><table id="tripT"></table></div></div>
+<div class="panel"><h2>Bookings &amp; Passengers</h2><div class="tw"><table id="bkT"></table></div></div><div class="panel" id="rep"><h2>Reports</h2><div class="form2" style="margin-bottom:14px"><div><label>From (booking date)</label><input type="date" id="rf"></div><div><label>To</label><input type="date" id="rt"></div><div><label>Group by</label><select id="rg"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select></div><div style="align-self:end"><button class="btn sm" id="csv">Export CSV</button> <button class="btn sm alt" id="prt">Print / PDF</button></div></div>
+<div class="stats" id="rsum"></div><h3>Bookings &amp; revenue</h3><div class="chart" id="rchart"></div><h3>Route performance</h3><div class="tw"><table id="rRoute"></table></div><h3>Bus utilization</h3><div class="tw"><table id="rBus"></table></div><h3>Cancelled bookings</h3><div class="tw"><table id="rCan"></table></div></div>
+</section></div>
+<script src="js/app.js"></script><script>initAdmin()</script></body></html>

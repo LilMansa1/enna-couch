@@ -1,0 +1,1 @@
+{"name":"enna-couch","version":"2.0.0","description":"Enna Couch bus booking - Node API + HTML/CSS/JS frontend","scripts":{"start":"node server.js"},"engines":{"node":">=16"}}
